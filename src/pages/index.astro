@@ -49,17 +49,18 @@ const articles = [
       ))}
     </div></div></section>
 
+    {articles.length > 0 && (
     <section class="band b4" id="writing" aria-labelledby="wr-h"><div class="wrap sec reveal"><div class="side"><h2 id="wr-h">Writing</h2><p class="kick">things I've said</p></div><div class="main">
-      {articles.length === 0
-        ? <p class="note">Nothing published here yet. Articles, technical notes and essays will be listed as they are written.</p>
-        : articles.map((a) => <Entry title={a.title} href={a.href} sub={a.meta} text={a.text} />)}
+      {articles.map((a) => <Entry title={a.title} href={a.href} sub={a.meta} text={a.text} />)}
     </div></div></section>
+    )}
 
     <section class="band b5" id="about" aria-labelledby="ab-h"><div class="wrap sec reveal"><div class="side"><h2 id="ab-h">About</h2><p class="kick">who's behind it</p></div><div class="main">
       <p>I'm a computer science graduate of Landmark University in Kwara, now a graduate trainee in cloud security and infrastructure at Snapnet in Lagos. My background is in software development, and my work is moving towards how systems are run, monitored and defended.</p>
       <h3 class="group" id="beyond-technology">Beyond technology</h3>
       <p>I act, write and tell stories, and I have worked in creative direction. I think of it as one habit: paying attention to how things work, and to the people using them.</p>
       {beyond.map((b) => <Entry title={b.title} href={b.href} text={b.text} />)}
+      {screen.length > 0 && <h3 class="group">Acting</h3>}
       {screen.map((s) => <Entry title={s.title} href={s.href} date={s.year} sub={s.type} />)}
       <h3 class="group">Education</h3>
       {education.map((e) => <Entry title={e.degree} sub={e.school} text={e.detail} />)}

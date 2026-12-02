@@ -1,8 +1,11 @@
 ---
 import '../styles/global.css';
-import { site, socials, nav } from '../data/site';
+import { site, socials, nav, writing } from '../data/site';
+import { posts } from '../data/writing';
 interface Props { title?: string; description?: string; }
 const { title = site.title, description = site.description } = Astro.props;
+const hasWriting = posts.length + writing.length > 0;
+const links = nav.filter((n) => n !== 'Writing' || hasWriting).map((n) => ({ n, href: '/#' + n.toLowerCase().split(' ').join('-') }));
 const canonical = new URL(Astro.url.pathname, site.url).href;
 ---
 <!doctype html>
@@ -37,7 +40,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <nav class="pill" aria-label="Primary">
-      {nav.map((n) => <a href={`/#${n.toLowerCase().replace(/ /g, '-')}`}>{n}</a>)}
+      {links.map((l) => <a href={l.href}>{l.n}</a>)}
       <button id="theme" type="button" aria-label="Switch colour theme">&#9680;</button>
     </nav>
   </header>

@@ -80,7 +80,12 @@ export const skills = [
 
 // "Beyond technology" in About. Add acting credits to `screen` above and they list under Acting.
 export const beyond = [
-  { title: 'Acting', text: 'I act. Credits and a showreel will appear here once they exist.' },
   { title: 'Creative direction', text: 'Creative Media Manager at Olivet Bible Church since August 2024 (volunteer), and Press Group Leader and Media Secretary of the Convocation Committee at Landmark University.' },
-  { title: 'Storytelling and writing', text: 'Telling stories runs through everything above. Articles are listed under Writing.', href: '/#writing' },
+  { title: 'Storytelling', text: 'Telling stories is part of how I work, whether in writing, on screen or on stage.' },
+];
+
+// Acting credits. Add items and an Acting list appears in About. Empty means nothing is shown.
+// type: 'film' | 'monologue' | 'showreel' | 'headshot'
+export const screen: { type: string; title: string; year?: string; href?: string }[] = [
+  // { type: 'showreel', title: 'Showreel', year: '2026', href: 'https://vimeo.com/...' },
 ];
