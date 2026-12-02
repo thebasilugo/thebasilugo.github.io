@@ -15,10 +15,9 @@ const articles = [
 ];
 ---
 <Base>
-  <div class="col">
-    <section class="hero" id="home" aria-labelledby="h">
+      <section class="hero band b1" id="home" aria-labelledby="h"><div class="wrap">
       <p class="name">{site.name}</p>
-      <h1 id="h" class="tri"><a href="#software-and-web">I build.</a><a href="#research">I investigate.</a><a href="#beyond-technology">I create.</a></h1>
+      <h1 id="h" class="tri"><a href="#software-and-web">I build.</a><a href="#research">I investigate.</a><a href="#beyond-technology"><em>I create.</em></a></h1>
       <p class="lead">A multidisciplinary technologist and creative. I work in cloud and security infrastructure, build software, and tell stories.</p>
       <dl>
         <dt>Role</dt><dd>{now.role}</dd>
@@ -31,15 +30,13 @@ const articles = [
         <a href={`mailto:${site.email}`}>Email</a>
         <a href="/resume/">Resume</a>
       </p>
-    </section>
+    </div></section>
 
-    <section class="reveal" id="experience" aria-labelledby="exp-h">
-      <h2 id="exp-h">Experience</h2>
+    <section class="band b2" id="experience" aria-labelledby="exp-h"><div class="wrap sec reveal"><div class="side"><h2 id="exp-h">Experience</h2><p class="kick">where I've worked</p></div><div class="main">
       {experience.map((e) => <Entry title={`${e.role}, ${e.org}`} date={e.period} text={e.text} tags={e.tools} />)}
-    </section>
+    </div></div></section>
 
-    <section class="reveal" id="selected-work" aria-labelledby="pr-h">
-      <h2 id="pr-h">Selected work</h2>
+    <section class="band b3" id="selected-work" aria-labelledby="pr-h"><div class="wrap sec reveal"><div class="side"><h2 id="pr-h">Selected work</h2><p class="kick">things I've made</p></div><div class="main">
       {groups.map((g) => (
         <>
           <h3 class="group" id={slug(g)}>{g}</h3>
@@ -50,17 +47,15 @@ const articles = [
           {g === 'Research' && research.map((r) => <Entry title={r.title} href={r.href} sub={r.meta} text={r.text} />)}
         </>
       ))}
-    </section>
+    </div></div></section>
 
-    <section class="reveal" id="writing" aria-labelledby="wr-h">
-      <h2 id="wr-h">Writing</h2>
+    <section class="band b4" id="writing" aria-labelledby="wr-h"><div class="wrap sec reveal"><div class="side"><h2 id="wr-h">Writing</h2><p class="kick">things I've said</p></div><div class="main">
       {articles.length === 0
         ? <p class="note">Nothing published here yet. Articles, technical notes and essays will be listed as they are written.</p>
         : articles.map((a) => <Entry title={a.title} href={a.href} sub={a.meta} text={a.text} />)}
-    </section>
+    </div></div></section>
 
-    <section class="reveal" id="about" aria-labelledby="ab-h">
-      <h2 id="ab-h">About</h2>
+    <section class="band b5" id="about" aria-labelledby="ab-h"><div class="wrap sec reveal"><div class="side"><h2 id="ab-h">About</h2><p class="kick">who's behind it</p></div><div class="main">
       <p>I'm a computer science graduate of Landmark University in Kwara, now a graduate trainee in cloud security and infrastructure at Snapnet in Lagos. My background is in software development, and my work is moving towards how systems are run, monitored and defended.</p>
       <h3 class="group" id="beyond-technology">Beyond technology</h3>
       <p>I act, write and tell stories, and I have worked in creative direction. I think of it as one habit: paying attention to how things work, and to the people using them.</p>
@@ -72,10 +67,9 @@ const articles = [
       {certifications.map((c) => <Entry title={c.name} date={c.status} />)}
       <h3 class="group">Skills</h3>
       {skills.map((k) => <Entry title={k.area} text={k.items} />)}
-    </section>
+    </div></div></section>
 
-    <section class="reveal" id="contact" aria-labelledby="ct-h">
-      <h2 id="ct-h">Contact</h2>
+    <section class="band b6" id="contact" aria-labelledby="ct-h"><div class="wrap sec reveal"><div class="side"><h2 id="ct-h">Contact</h2><p class="kick">say hello</p></div><div class="main">
       <p class="big"><a href={`mailto:${site.email}`}>{site.email}</a></p>
       <p class="links">{socials.map((s) => <a href={s.href} target="_blank" rel="me noopener">{s.label}</a>)}</p>
       <form data-mailto={site.email} data-endpoint={site.formEndpoint}>
@@ -91,8 +85,7 @@ const articles = [
         <button type="submit">Join the tester list</button>
         <p class="status" role="status"></p>
       </form>
-    </section>
-  </div>
+    </div></div></section>
 
   <script is:inline>
     var all = document.getElementById('allapps'), boxes = document.querySelectorAll('input[name=apps]');

@@ -57,3 +57,25 @@ fieldset label{display:flex;gap:.5rem;font-weight:400}
 .entry,.pill a{transition:color .2s,background .2s}
 @media(max-width:480px){.pill a{padding:.35rem .6rem}.col{padding-top:5.5rem}}
 @media print{.reveal{opacity:1!important;transform:none!important}}
+
+:root{--b1:var(--bg);--b2:#EBE2D2;--b3:#E1E7DA;--b4:#F8F4EC;--b5:#EBD9CB;--b6:#201C17;--r:clamp(1.5rem,5vw,4rem)}
+:root[data-theme=dark]{--b2:#1D1B18;--b3:#1B201C;--b4:#191918;--b5:#221C19;--b6:#0F0F0F}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--b2:#1D1B18;--b3:#1B201C;--b4:#191918;--b5:#221C19;--b6:#0F0F0F}}
+.b1{--band:var(--b1)}.b2{--band:var(--b2)}.b3{--band:var(--b3)}.b4{--band:var(--b4)}.b5{--band:var(--b5)}.b6{--band:var(--b6);--ink:#F0EBE3;--mute:#B5AEA1;--rule:#3A362F;--accent:#E8946A;color:var(--ink)}
+.band{position:relative;background:var(--band);padding:calc(var(--r) + 3rem) 0 4.5rem;margin-top:calc(var(--r) * -1);border-radius:var(--r) var(--r) 0 0}
+.hero.band{margin-top:0;border-radius:0;padding:7.5rem 0 calc(var(--r) + 3.5rem)}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.sec{display:grid;gap:1.5rem 3rem}
+@media(min-width:860px){.sec{grid-template-columns:13rem minmax(0,1fr)}.side{position:sticky;top:5.5rem;align-self:start}}
+.side h2{font:500 clamp(2rem,4vw,2.6rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0;color:var(--ink);border:0;padding:0}
+.kick{font:italic 400 1.15rem var(--serif);color:var(--mute);margin:.4rem 0 0}
+.hero .lead{font:400 clamp(1.2rem,2.4vw,1.45rem)/1.5 var(--serif);max-width:32rem}
+.tri em{font-style:italic}
+.entry{display:grid;gap:.15rem 1.5rem;padding:0 0 1.9rem}
+@media(min-width:700px){.entry.dated{grid-template-columns:8rem minmax(0,1fr)}}
+.entry .meta{margin:0;color:var(--mute);font-size:.9rem;padding-top:.15rem}
+.entry .body>*:first-child{margin-top:0}
+.main .group{font:italic 400 1.4rem var(--serif);color:var(--mute);margin:2.5rem 0 1.25rem}
+.main>.group:first-child{margin-top:0}
+.foot{background:var(--b6);color:#B5AEA1;max-width:none;margin:0;border:0;padding:2rem max(1.25rem,calc((100% - 64rem)/2 + 1.25rem))}
+.b6 .big{font-size:clamp(1.5rem,5vw,2.4rem)}
