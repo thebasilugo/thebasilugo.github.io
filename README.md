@@ -21,3 +21,15 @@ Open the live URL in an Incognito Chrome window, press F12, choose the Lighthous
 
 ## Content map
 `src/data/site.ts`: nav, current role, experience, research, writing, education, certifications, skills, links. `src/data/work.ts`: projects. Add an item to the top of any list and it appears on the page and, for experience, on `/resume/`. `src/components/Entry.astro` renders every entry.
+
+## Writing an article
+Create `src/content/writing/my-title.md`:
+
+    ---
+    title: My title
+    date: 2026-12-01
+    summary: One sentence for the list.
+    ---
+    Your text in Markdown.
+
+It appears under Writing and at `/writing/my-title/`. For articles hosted elsewhere (LinkedIn, Medium), add an item to the `writing` list in `src/data/site.ts`.

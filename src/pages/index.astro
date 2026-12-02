@@ -1,18 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
 import Entry from '../components/Entry.astro';
-import { site, socials, now, experience, research, writing, education, certifications, skills } from '../data/site';
+import { site, socials, now, experience, research, writing, education, certifications, skills, beyond, screen } from '../data/site';
 import { work } from '../data/work';
-const groups = [...new Set(work.map((w) => w.category))];
+import { posts } from '../data/writing';
+const order = ['Software and web', 'Security and cloud', 'Research'];
+const groups = order.filter((g) => work.some((w) => w.category === g) || (g === 'Research' && research.length > 0));
+const slug = (g: string) => g.toLowerCase().replace(/ /g, '-');
 const apps = work.filter((w) => w.live && w.category === 'Software and web');
 const find = (l: string) => socials.find((s) => s.label === l)?.href ?? '#';
+const articles = [
+  ...posts.map((p) => ({ title: p.title, meta: p.date, text: p.summary, href: `/writing/${p.slug}/`, external: false })),
+  ...writing.map((w) => ({ ...w, external: true })),
+];
 ---
 <Base>
   <div class="col">
     <section class="hero" id="home" aria-labelledby="h">
       <p class="name">{site.name}</p>
-      <h1 id="h">Software. Security. Systems.</h1>
-      <p class="lead">I build software, work with enterprise infrastructure, and explore how systems can be secured, improved and made more useful.</p>
+      <h1 id="h" class="tri"><a href="#software-and-web">I build.</a><a href="#research">I investigate.</a><a href="#beyond-technology">I create.</a></h1>
+      <p class="lead">A multidisciplinary technologist and creative. I work in cloud and security infrastructure, build software, and tell stories.</p>
       <dl>
         <dt>Role</dt><dd>{now.role}</dd>
         <dt>Location</dt><dd>{now.location}</dd>
@@ -26,40 +33,39 @@ const find = (l: string) => socials.find((s) => s.label === l)?.href ?? '#';
       </p>
     </section>
 
-    <section id="experience" aria-labelledby="exp-h">
+    <section class="reveal" id="experience" aria-labelledby="exp-h">
       <h2 id="exp-h">Experience</h2>
       {experience.map((e) => <Entry title={`${e.role}, ${e.org}`} date={e.period} text={e.text} tags={e.tools} />)}
     </section>
 
-    <section id="projects" aria-labelledby="pr-h">
-      <h2 id="pr-h">Projects</h2>
+    <section class="reveal" id="selected-work" aria-labelledby="pr-h">
+      <h2 id="pr-h">Selected work</h2>
       {groups.map((g) => (
         <>
-          <h3 class="group">{g}</h3>
+          <h3 class="group" id={slug(g)}>{g}</h3>
           {work.filter((w) => w.category === g).map((w) => (
             <Entry title={w.title} href={`/work/${w.slug}/`} date={[w.year, w.status].filter(Boolean).join(' \u00b7 ')} text={w.summary} tags={w.stack}
               links={[...(w.live ? [{ label: 'Live', href: w.live }] : []), ...(w.code ? [{ label: 'Code', href: w.code }] : [])]} />
           ))}
+          {g === 'Research' && research.map((r) => <Entry title={r.title} href={r.href} sub={r.meta} text={r.text} />)}
         </>
       ))}
     </section>
 
-    <section id="research" aria-labelledby="re-h">
-      <h2 id="re-h">Research</h2>
-      {research.map((r) => <Entry title={r.title} href={r.href} sub={r.meta} text={r.text} />)}
-    </section>
-
-    <section id="writing" aria-labelledby="wr-h">
+    <section class="reveal" id="writing" aria-labelledby="wr-h">
       <h2 id="wr-h">Writing</h2>
-      {writing.length === 0
+      {articles.length === 0
         ? <p class="note">Nothing published here yet. Articles, technical notes and essays will be listed as they are written.</p>
-        : writing.map((w) => <Entry title={w.title} href={w.href} sub={w.meta} text={w.text} />)}
+        : articles.map((a) => <Entry title={a.title} href={a.href} sub={a.meta} text={a.text} />)}
     </section>
 
-    <section id="about" aria-labelledby="ab-h">
+    <section class="reveal" id="about" aria-labelledby="ab-h">
       <h2 id="ab-h">About</h2>
       <p>I'm a computer science graduate of Landmark University in Kwara, now a graduate trainee in cloud security and infrastructure at Snapnet in Lagos. My background is in software development, and my work is moving towards how systems are run, monitored and defended.</p>
-      <p>Away from the terminal I act, write and tell stories, and I have worked in creative direction. I think of it as one habit: paying attention to how things work, and to the people using them.</p>
+      <h3 class="group" id="beyond-technology">Beyond technology</h3>
+      <p>I act, write and tell stories, and I have worked in creative direction. I think of it as one habit: paying attention to how things work, and to the people using them.</p>
+      {beyond.map((b) => <Entry title={b.title} href={b.href} text={b.text} />)}
+      {screen.map((s) => <Entry title={s.title} href={s.href} date={s.year} sub={s.type} />)}
       <h3 class="group">Education</h3>
       {education.map((e) => <Entry title={e.degree} sub={e.school} text={e.detail} />)}
       <h3 class="group">Certifications</h3>
@@ -68,7 +74,7 @@ const find = (l: string) => socials.find((s) => s.label === l)?.href ?? '#';
       {skills.map((k) => <Entry title={k.area} text={k.items} />)}
     </section>
 
-    <section id="contact" aria-labelledby="ct-h">
+    <section class="reveal" id="contact" aria-labelledby="ct-h">
       <h2 id="ct-h">Contact</h2>
       <p class="big"><a href={`mailto:${site.email}`}>{site.email}</a></p>
       <p class="links">{socials.map((s) => <a href={s.href} target="_blank" rel="me noopener">{s.label}</a>)}</p>

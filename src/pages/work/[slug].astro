@@ -7,7 +7,7 @@ const { w } = Astro.props;
 <Base title={`${w.title} | Basil Ugochukwu`} description={w.summary}>
   <div class="col">
     <article class="case">
-      <p><a href="/#work">All work</a></p>
+      <p><a href="/#selected-work">All work</a></p>
       <h1>{w.title}</h1>
       <p class="meta note">{[w.year, w.status].filter(Boolean).join(' \u00b7 ')}</p>
       <p class="note">{w.summary}</p>

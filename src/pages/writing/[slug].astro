@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { posts } from '../../data/writing';
+export function getStaticPaths() { return posts.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const Content = p.Content;
+---
+<Base title={`${p.title} | Basil Ugochukwu`} description={p.summary}>
+  <div class="col case">
+    <p><a href="/#writing">All writing</a></p>
+    <h1>{p.title}</h1>
+    <p class="note">{p.date}</p>
+    <div class="prose"><Content /></div>
+  </div>
+</Base>

@@ -1,14 +1,15 @@
 // One entry per project. Commented-out entries are hidden.
+// status: Live | Completed | Experiment | Concept | Internal. Keep completed work, experiments and concepts distinct.
 // kinds: software | security | creative. outcome is optional: only add facts you can prove.
 export interface Work {
   slug: string; title: string; year?: string; kinds: ('software' | 'security' | 'creative')[];
   summary: string; problem: string; role: string; decisions?: string[]; outcome?: string;
   stack: string[]; live?: string; code?: string;
-  category: 'Software and web' | 'Security and research'; status: string;
+  category: 'Software and web' | 'Security and cloud' | 'Research'; status: string;
 }
 
 export const work: Work[] = [
-  { slug: 'cyber-attack-detection', title: 'Cyber Attack Detection', category: 'Security and research', status: 'Completed', kinds: ['security'],
+  { slug: 'cyber-attack-detection', title: 'Cyber Attack Detection', category: 'Research', status: 'Completed', kinds: ['security'],
     summary: 'Optimised cyberattack detection using a hybrid CNN-MLP approach, LDA and exhaustive feature selection. The final-year research behind a co-authored IEEE paper.',
     problem: 'Spotting attacks in network traffic needs models that stay accurate without flooding analysts with false alarms.',
     role: 'Co-authored the research and built the model pipeline.',
@@ -53,9 +54,9 @@ export const work: Work[] = [
     problem: 'Plain to-do lists are easy to abandon.',
     role: 'Designed and built it.', stack: ['React', 'Tailwind CSS'], live: 'https://questsbyhim.vercel.app/' },
   // Add details in your own words, then uncomment. Nothing is published for these yet.
-  // { slug: 'netscope', title: 'NETSCOPE', category: 'Security and research', status: 'TODO', kinds: ['security'],
+  // { slug: 'netscope', title: 'NETSCOPE', category: 'Security and cloud', status: 'TODO', kinds: ['security'],
   //   summary: 'TODO', problem: 'TODO', role: 'TODO', stack: [] },
-  // { slug: 'project-sentinel', title: 'Project Sentinel', category: 'Security and research', status: 'TODO', kinds: ['security'],
+  // { slug: 'project-sentinel', title: 'Project Sentinel', category: 'Security and cloud', status: 'TODO', kinds: ['security'],
   //   summary: 'TODO', problem: 'TODO', role: 'TODO', stack: [] },
   // Internal company application, frontend only. Uncomment to show.
   // { slug: 'gt-field-readiness', title: 'GT Field Readiness', category: 'Software and web', status: 'Internal', kinds: ['software'],

@@ -3,8 +3,8 @@ export const site = {
   name: 'Basil Ugochukwu',
   url: 'https://thebasilugo.vercel.app',
   email: 'basilugo2@gmail.com',
-  title: 'Basil Ugochukwu | Software, security and systems',
-  description: 'Basil Ugochukwu is a graduate trainee in cloud and security infrastructure at Snapnet in Lagos, with a background in software development and cyberattack detection research.',
+  title: 'Basil Ugochukwu | Technologist and creative',
+  description: 'Basil Ugochukwu is a multidisciplinary technologist and creative in Lagos: cloud and security infrastructure, software engineering, writing, acting and storytelling.',
   formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT ?? '',
 };
 
@@ -22,7 +22,7 @@ export const socials = [
   // { label: 'Showreel', href: '' },          // Vimeo or YouTube
 ];
 
-export const nav = ['Home', 'Experience', 'Projects', 'Research', 'Writing', 'About', 'Contact'];
+export const nav = ['Home', 'Experience', 'Selected Work', 'Writing', 'About', 'Contact'];
 
 export const now = {
   role: 'Graduate Trainee, Cloud and Security Infrastructure at Snapnet',
@@ -76,4 +76,11 @@ export const skills = [
   { area: 'Cloud and security', items: 'Cloud fundamentals, infrastructure support, identity and access concepts, network and security fundamentals' },
   { area: 'Testing', items: 'Manual, functional, regression, smoke and cross-browser testing; bug reporting' },
   { area: 'Research', items: 'Interview design, data collection, policy research, requirements gathering' },
+];
+
+// "Beyond technology" in About. Add acting credits to `screen` above and they list under Acting.
+export const beyond = [
+  { title: 'Acting', text: 'I act. Credits and a showreel will appear here once they exist.' },
+  { title: 'Creative direction', text: 'Creative Media Manager at Olivet Bible Church since August 2024 (volunteer), and Press Group Leader and Media Secretary of the Convocation Committee at Landmark University.' },
+  { title: 'Storytelling and writing', text: 'Telling stories runs through everything above. Articles are listed under Writing.', href: '/#writing' },
 ];
