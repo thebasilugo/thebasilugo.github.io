@@ -5,10 +5,11 @@ export function getStaticPaths() { return work.map((w) => ({ params: { slug: w.s
 const { w } = Astro.props;
 ---
 <Base title={`${w.title} | Basil Ugochukwu`} description={w.summary}>
-  <div class="wrap">
+  <div class="col">
     <article class="case">
       <p><a href="/#work">All work</a></p>
       <h1>{w.title}</h1>
+      <p class="meta note">{[w.year, w.status].filter(Boolean).join(' \u00b7 ')}</p>
       <p class="note">{w.summary}</p>
       <h2>The problem</h2><p>{w.problem}</p>
       <h2>My contribution</h2><p>{w.role}</p>

@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import Entry from '../../components/Entry.astro';
+import { site, now, experience, research, education, certifications, skills } from '../../data/site';
+import { work } from '../../data/work';
+---
+<Base title="Resume | Basil Ugochukwu" description="Resume of Basil Ugochukwu.">
+  <div class="col">
+    <p class="noprint"><button type="button" onclick="window.print()">Print or save as PDF</button> <a href="/">Back to site</a></p>
+    <h1 style="font:600 2rem var(--sans);margin:1rem 0 .25rem">{site.name}</h1>
+    <p class="note">{now.location} &middot; {site.email} &middot; thebasilugo.vercel.app &middot; github.com/thebasilugo &middot; linkedin.com/in/thebasilugo</p>
+    <section><h2>Experience</h2>{experience.map((e) => <Entry title={`${e.role}, ${e.org}`} date={e.period} text={e.text} tags={e.tools} />)}</section>
+    <section><h2>Projects</h2>{work.map((w) => <Entry title={w.title} date={w.year} text={w.summary} tags={w.stack} />)}</section>
+    <section><h2>Research</h2>{research.map((r) => <Entry title={r.title} sub={r.meta} text={r.text} />)}</section>
+    <section><h2>Education</h2>{education.map((e) => <Entry title={e.degree} sub={e.school} text={e.detail} />)}</section>
+    <section><h2>Certifications</h2>{certifications.map((c) => <Entry title={c.name} date={c.status} />)}</section>
+    <section><h2>Skills</h2>{skills.map((k) => <Entry title={k.area} text={k.items} />)}</section>
+  </div>
+</Base>

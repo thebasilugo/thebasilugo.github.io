@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site, socials } from '../data/site';
+import { site, socials, nav } from '../data/site';
 interface Props { title?: string; description?: string; }
 const { title = site.title, description = site.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
@@ -21,7 +21,8 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" /></noscript>
   <script is:inline>
     try {
       var t = localStorage.getItem('theme');
@@ -32,12 +33,11 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="top">
-    <a class="mark" href="/">Basil Ugochukwu</a>
-    <nav aria-label="Primary">
-      <a href="/#work">Work</a><a href="/#screen">Stage and screen</a><a href="/#about">About</a><a href="/#contact">Contact</a>
+  <header>
+    <nav class="pill" aria-label="Primary">
+      {nav.map((n) => <a href={`/#${n.toLowerCase()}`}>{n}</a>)}
+      <button id="theme" type="button" aria-label="Switch colour theme">&#9680;</button>
     </nav>
-    <button id="theme" type="button" aria-label="Switch colour theme">Theme</button>
   </header>
   <main id="main"><slot /></main>
   <footer class="foot">
@@ -50,6 +50,15 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem('theme', next); } catch (e) {}
     });
+  </script>
+  <script is:inline>
+    var pl = Array.from(document.querySelectorAll('.pill a')), pairs = pl.map(function (a) { return [a, document.getElementById(a.getAttribute('href').slice(2))]; }).filter(function (p) { return p[1]; });
+    if ('IntersectionObserver' in window && pairs.length) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) pairs.forEach(function (p) { if (p[1] === e.target) p[0].setAttribute('aria-current', 'true'); else p[0].removeAttribute('aria-current'); }); });
+      }, { rootMargin: '-35% 0px -60% 0px' });
+      pairs.forEach(function (p) { io.observe(p[1]); });
+    }
   </script>
 </body>
 </html>

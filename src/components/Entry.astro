@@ -1,0 +1,14 @@
+---
+interface Props { title: string; sub?: string; date?: string; text?: string; tags?: string[]; href?: string; links?: { label: string; href: string }[] }
+const { title, sub, date, text, tags = [], href, links = [] } = Astro.props;
+---
+<article class="entry">
+  <div class="entry-head">
+    <h3>{href ? <a href={href}>{title}</a> : title}</h3>
+    {date && <p class="meta">{date}</p>}
+  </div>
+  {sub && <p class="sub">{sub}</p>}
+  {text && <p>{text}</p>}
+  {tags.length > 0 && <p class="tags">{tags.join(' \u00b7 ')}</p>}
+  {links.length > 0 && <p class="links">{links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}</p>}
+</article>
